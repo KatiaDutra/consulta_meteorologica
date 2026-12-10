@@ -266,7 +266,12 @@ function consultarClima(local) {
 			}
 
 			exibirTempoAtual(local, dados.current, dados.current_units || {});
-			exibirPrevisao(dados.daily, dados.daily_units || {});
+			// A API devolve o horário atual no fuso da cidade (ex.: "2026-10-27T14:15");
+			// a parte antes do "T" é a data de hoje lá
+			const hojeNaCidade = typeof dados.current.time === 'string'
+				? dados.current.time.split('T')[0]
+				: dados.daily.time[0];
+			exibirPrevisao(dados.daily, dados.daily_units || {}, hojeNaCidade);
 			atualizarMensagem(`Tempo atualizado para ${local.nome}.`, 'sucesso');
 		})
 		.catch(function (erro) {
@@ -361,7 +366,7 @@ function exibirTempoAtual(local, atual, unidades) {
 }
 
 // Monta os cartões da previsão diária
-function exibirPrevisao(diario, unidades) {
+function exibirPrevisao(diario, unidades, hojeNaCidade) {
 	// Pega o valor da posição "i" de uma lista, ou null se a lista não existir
 	function valorDoDia(lista, i) {
 		return Array.isArray(lista) ? lista[i] : null;
@@ -387,7 +392,7 @@ function exibirPrevisao(diario, unidades) {
 
 		const titulo = document.createElement('h3');
 		titulo.className = 'dia__data';
-		titulo.textContent = formatarData(data);
+		titulo.textContent = formatarData(data, hojeNaCidade);
 
 		const condicao = document.createElement('p');
 		condicao.className = 'dia__condicao';

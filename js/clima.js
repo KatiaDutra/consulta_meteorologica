@@ -82,16 +82,17 @@ function formatarValor(valor, unidade) {
 	return unidade ? `${numero} ${unidade}` : numero;
 }
 
-// Converte "2026-10-27" em "Hoje, 27/10" ou "Qua., 28/10"
-function formatarData(textoData) {
+// Converte "2026-10-27" em "Hoje, 27/10" ou "Qua., 28/10".
+// dataDeHoje é a data atual NA CIDADE consultada (ex.: "2026-10-27"):
+// em Tóquio já pode ser amanhã enquanto ainda é hoje no Brasil.
+function formatarData(textoData, dataDeHoje) {
 	// Montamos a data com ano, mês e dia para evitar o fuso UTC,
 	// que faria a data aparecer um dia antes no Brasil
 	const [ano, mes, dia] = textoData.split('-').map(Number);
 	const data = new Date(ano, mes - 1, dia);
 	const diaMes = data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
-	const hoje = new Date();
-	if (data.toDateString() === hoje.toDateString()) {
+	if (textoData === dataDeHoje) {
 		return `Hoje, ${diaMes}`;
 	}
 
