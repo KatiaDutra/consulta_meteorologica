@@ -6,6 +6,18 @@
 	--sol: #E8A317;        /* destaque: foco e favoritos */
 	--erro: #B23A2A;
 	--sucesso: #2F7A4F;
+	--branco: #FFFFFF;     /* fundo de campos, botões e cartões */
+	--ceu-topo: #B9D4EA;   /* início do degradê do fundo */
+	--tinta-hover: #24476A; /* botões e links com o mouse em cima */
+	--sol-claro: #FDF3DC;  /* botão de favorito com o mouse em cima */
+
+	/* Faixa no topo de cada cartão da previsão, conforme o tempo do dia */
+	--faixa-padrao: #C9D5E0;
+	--faixa-nuvens: #9AABBC;
+	--faixa-nevoeiro: #B3B9BF;
+	--faixa-chuva: #3D7CC0;
+	--faixa-neve: #9CCDEB;
+	--faixa-tempestade: #5A4FA8;
 
 	--fonte: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
 	--raio: 10px;
@@ -23,7 +35,7 @@ body {
 	line-height: 1.5;
 	color: var(--tinta);
 	/* Degradê de céu no topo, que termina na cor de fundo */
-	background: linear-gradient(180deg, #B9D4EA 0, var(--ceu) 420px) no-repeat, var(--ceu);
+	background: linear-gradient(180deg, var(--ceu-topo) 0, var(--ceu) 420px) no-repeat, var(--ceu);
 }
 
 h1, h2, h3, p {
@@ -133,7 +145,7 @@ h1, h2, h3, p {
 	color: var(--tinta);
 	border: 2px solid var(--chuva);
 	border-radius: 6px;
-	background-color: #fff;
+	background-color: var(--branco);
 }
 
 .botao {
@@ -148,7 +160,7 @@ h1, h2, h3, p {
 }
 
 .botao:hover {
-	background-color: #24476A;
+	background-color: var(--tinta-hover);
 }
 
 .botao:disabled {
@@ -235,7 +247,7 @@ h1, h2, h3, p {
 	font: inherit;
 	color: inherit;
 	text-align: left;
-	background-color: #fff;
+	background-color: var(--branco);
 	border: 2px solid transparent;
 	border-radius: 6px;
 	cursor: pointer;
@@ -332,7 +344,7 @@ dd {
 
 .dia {
 	padding: 0.75rem;
-	background-color: #fff;
+	background-color: var(--branco);
 	border-radius: 6px;
 }
 
@@ -376,14 +388,14 @@ dd {
 	font-size: 0.9rem;
 	font-weight: 700;
 	color: var(--tinta);
-	background-color: #fff;
+	background-color: var(--branco);
 	border: 2px solid var(--sol);
 	border-radius: 6px;
 	cursor: pointer;
 }
 
 .botao-favorito:hover {
-	background-color: #FDF3DC;
+	background-color: var(--sol-claro);
 }
 
 /* Cidade já favorita: o botão fica preenchido em amarelo;
@@ -562,7 +574,7 @@ dd {
 }
 
 .tema-neve {
-	--tema-fundo: linear-gradient(160deg, #D4ECFA 0%, #F0F8FD 50%, #fff 100%);
+	--tema-fundo: linear-gradient(160deg, #D4ECFA 0%, #F0F8FD 50%, var(--branco) 100%);
 	--tema-borda: #8CC3E3;
 	--tema-bloco: rgba(255, 255, 255, 0.75);
 }
@@ -586,15 +598,15 @@ dd {
 
 /* Cartões da previsão: faixa colorida no topo conforme o tempo do dia */
 .dia {
-	border-top: 5px solid #C9D5E0;
+	border-top: 5px solid var(--faixa-padrao);
 }
 
 .dia--sol        { border-top-color: var(--sol); }
-.dia--nuvens     { border-top-color: #9AABBC; }
-.dia--nevoeiro   { border-top-color: #B3B9BF; }
-.dia--chuva      { border-top-color: #3D7CC0; }
-.dia--neve       { border-top-color: #9CCDEB; }
-.dia--tempestade { border-top-color: #5A4FA8; }
+.dia--nuvens     { border-top-color: var(--faixa-nuvens); }
+.dia--nevoeiro   { border-top-color: var(--faixa-nevoeiro); }
+.dia--chuva      { border-top-color: var(--faixa-chuva); }
+.dia--neve       { border-top-color: var(--faixa-neve); }
+.dia--tempestade { border-top-color: var(--faixa-tempestade); }
 
 /* No cartão, o ícone fica grande e numa linha própria */
 .dia__icone {
@@ -631,5 +643,5 @@ dd {
 }
 
 .botao-link:hover {
-	color: #24476A;
+	color: var(--tinta-hover);
 }
