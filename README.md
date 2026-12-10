@@ -45,8 +45,13 @@ consulta_meteorologica/
 ├── css/
 │   └── style.css
 └── js/
-    └── script.js
+    ├── api.js          # requisições à Open-Meteo (localidades e previsão)
+    ├── clima.js        # códigos WMO, ícones e formatação de valores e datas
+    ├── favoritos.js    # cidades favoritas no localStorage
+    └── script.js       # tela: pesquisa, resultados, painel e previsão
 ```
+
+O JavaScript é dividido por responsabilidade: `api.js` só conversa com a API, `clima.js` só transforma valores, `favoritos.js` cuida do que fica salvo no navegador e `script.js` monta a tela usando os três. Os arquivos são carregados nessa ordem no `index.html`, sem módulos, para que a aplicação continue funcionando ao abrir o `index.html` direto no navegador.
 
 ## Como executar
 
