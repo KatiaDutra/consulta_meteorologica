@@ -77,6 +77,15 @@ function adicionarFavorito(local) {
 	}
 }
 
+// O botão do painel adiciona ou remove, conforme a cidade já seja favorita
+function alternarFavorito(local) {
+	if (ehFavorito(local)) {
+		removerFavorito(local);
+	} else {
+		adicionarFavorito(local);
+	}
+}
+
 function removerFavorito(local) {
 	favoritos = favoritos.filter(function (favorito) {
 		return !mesmoLocal(favorito, local);
@@ -89,7 +98,9 @@ function removerFavorito(local) {
 	}
 }
 
-// Ajusta o botão do painel conforme a cidade exibida já ser favorita ou não
+// Ajusta o botão do painel conforme a cidade exibida já ser favorita ou não.
+// aria-pressed faz o leitor de tela anunciar o botão como "pressionado"
+// quando a cidade está nos favoritos.
 function atualizarBotaoFavorito() {
 	const botao = document.getElementById('botao-favorito');
 	if (!botao || !cidadeExibida) {
@@ -97,8 +108,9 @@ function atualizarBotaoFavorito() {
 	}
 
 	const jaFavorita = ehFavorito(cidadeExibida);
-	botao.disabled = jaFavorita;
+	botao.setAttribute('aria-pressed', jaFavorita ? 'true' : 'false');
 	botao.textContent = jaFavorita ? '★ Nos favoritos' : '☆ Adicionar aos favoritos';
+	botao.title = jaFavorita ? 'Clique para remover dos favoritos' : '';
 }
 
 // Desenha a lista de favoritos na tela

@@ -327,7 +327,7 @@ function exibirTempoAtual(local, atual, unidades) {
 	botaoFavorito.id = 'botao-favorito';
 	botaoFavorito.className = 'botao-favorito';
 	botaoFavorito.addEventListener('click', function () {
-		adicionarFavorito(local);
+		alternarFavorito(local);
 	});
 
 	// Linha do topo: nome e região à esquerda, botão à direita

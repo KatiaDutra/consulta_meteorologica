@@ -386,10 +386,10 @@ dd {
 	background-color: #FDF3DC;
 }
 
-/* Cidade já favorita: o botão fica preenchido em amarelo e sem ação */
-.botao-favorito:disabled {
+/* Cidade já favorita: o botão fica preenchido em amarelo;
+   um novo clique remove a cidade dos favoritos */
+.botao-favorito[aria-pressed="true"] {
 	background-color: var(--sol);
-	cursor: default;
 }
 
 .lista-favoritos {
