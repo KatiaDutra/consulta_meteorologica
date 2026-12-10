@@ -11,7 +11,8 @@ A aplicação permite pesquisar cidades, consultar as condições meteorológica
 - Pesquisa de cidades pelo nome, com lista de resultados para escolher a localidade correta (cidade, estado e país)
 - Painel com as condições atuais: temperatura, sensação térmica, descrição do tempo, vento e umidade relativa do ar
 - Previsão para os próximos 5 dias: data, descrição do tempo, temperaturas mínima e máxima e probabilidade de chuva
-- Lista de cidades favoritas, com inclusão, remoção e consulta rápida
+- Botão "Usar minha localização", que consulta o tempo de onde a pessoa está (com a permissão do navegador)
+- Lista de cidades favoritas, com inclusão, remoção e consulta rápida; o botão do painel adiciona ou remove a cidade exibida
 - Favoritos salvos no `localStorage`, mantidos ao atualizar a página
 - Mensagens de estado na interface: aguardando pesquisa, carregando, sucesso, nenhum resultado e erros
 - Painel e previsão com cores e ícones que mudam conforme o tempo (sol, nuvens, chuva, tempestade, noite)
@@ -48,10 +49,11 @@ consulta_meteorologica/
     ├── api.js          # requisições à Open-Meteo (localidades e previsão)
     ├── clima.js        # códigos WMO, ícones e formatação de valores e datas
     ├── favoritos.js    # cidades favoritas no localStorage
+    ├── localizacao.js  # "Usar minha localização" (Geolocalização do navegador)
     └── script.js       # tela: pesquisa, resultados, painel e previsão
 ```
 
-O JavaScript é dividido por responsabilidade: `api.js` só conversa com a API, `clima.js` só transforma valores, `favoritos.js` cuida do que fica salvo no navegador e `script.js` monta a tela usando os três. Os arquivos são carregados nessa ordem no `index.html`, sem módulos, para que a aplicação continue funcionando ao abrir o `index.html` direto no navegador.
+O JavaScript é dividido por responsabilidade: `api.js` só conversa com a API, `clima.js` só transforma valores, `favoritos.js` cuida do que fica salvo no navegador, `localizacao.js` obtém a posição da pessoa e `script.js` monta a tela usando os outros. Os arquivos são carregados nessa ordem no `index.html`, sem módulos, para que a aplicação continue funcionando ao abrir o `index.html` direto no navegador.
 
 ## Como executar
 

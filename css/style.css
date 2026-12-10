@@ -642,6 +642,11 @@ dd {
 	cursor: pointer;
 }
 
+#botao-localizacao:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
 .botao-link:hover {
 	color: var(--tinta-hover);
 }

@@ -138,7 +138,7 @@ function exibirFavoritos() {
 
 		const detalhes = document.createElement('span');
 		detalhes.className = 'resultado__detalhes';
-		detalhes.textContent = descreverLocal(local) || 'Região não informada';
+		detalhes.textContent = descreverRegiao(local);
 
 		botaoConsultar.append(nome, detalhes);
 		botaoConsultar.addEventListener('click', function () {

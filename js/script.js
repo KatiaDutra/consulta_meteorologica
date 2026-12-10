@@ -1,7 +1,7 @@
 // =========================================================
 // Tela da aplicação: pesquisa, resultados, painel e previsão.
-// Usa as funções de api.js, clima.js e favoritos.js, que são
-// carregados antes deste arquivo no index.html.
+// Usa as funções de api.js, clima.js, favoritos.js e localizacao.js,
+// que são carregados antes deste arquivo no index.html.
 // =========================================================
 
 // =========================================================
@@ -91,6 +91,13 @@ function descreverLocal(local) {
 	// O município só é mostrado quando for diferente do nome da cidade
 	const municipio = local.municipio !== local.nome ? local.municipio : null;
 	return [municipio, local.estado, local.pais].filter(Boolean).join(', ');
+}
+
+// Texto da região mostrado no painel e nos favoritos. Sem cidade, estado
+// e país (caso de "Minha localização"), mostra as coordenadas.
+function descreverRegiao(local) {
+	return descreverLocal(local)
+		|| `Lat. ${local.latitude.toFixed(2)}, long. ${local.longitude.toFixed(2)}`;
 }
 
 // Mostra um texto de "vazio" dentro de uma área
@@ -308,7 +315,7 @@ function exibirTempoAtual(local, atual, unidades) {
 
 	const regiao = document.createElement('p');
 	regiao.className = 'atual__regiao';
-	regiao.textContent = descreverLocal(local) || 'Região não informada';
+	regiao.textContent = descreverRegiao(local);
 
 	const temperatura = document.createElement('p');
 	temperatura.className = 'atual__temperatura';
