@@ -1,6 +1,6 @@
 # Cenários de teste
 
-Roteiro dos 13 cenários de teste definidos no enunciado do projeto, executados no navegador com a API real da Open-Meteo.
+Roteiro dos 13 cenários de teste definidos no enunciado do projeto, mais os cenários das melhorias da versão 1.1, executados no navegador com a API real da Open-Meteo.
 
 Marque cada teste com `[x]` depois de executá-lo e confirmar o resultado esperado.
 
@@ -63,6 +63,26 @@ Marque cada teste com `[x]` depois de executá-lo e confirmar o resultado espera
 ## Dados ausentes
 
 - [X] **Teste 13 – Dados ausentes**
-  - **Como testar:** a API normalmente envia todos os campos, então o teste é feito simulando a ausência. Abra o `js/script.js` e, em `consultarClima`, apague `relative_humidity_2m` da linha `current` e `precipitation_probability_max` da linha `daily`. Salve, recarregue a página e consulte uma cidade. Depois desfaça a alteração.
+  - **Como testar:** a API normalmente envia todos os campos, então o teste é feito simulando a ausência. Abra o `js/api.js` e, em `buscarPrevisao`, apague `relative_humidity_2m` da linha `current` e `precipitation_probability_max` da linha `daily`. Salve, recarregue a página e consulte uma cidade. Depois desfaça a alteração.
   - **Resultado esperado:** a aplicação continua funcionando e mostra "Não informado" na umidade e na chance de chuva.
   - **Teste extra:** no Local Storage, troque o valor de `consulta-tempo:favoritos` por um texto qualquer e atualize a página. A aplicação abre normalmente, com a lista de favoritas vazia.
+
+## Melhorias da versão 1.1
+
+**Navegador utilizado:** ______  **Data dos testes:** ______
+
+- [ ] **Teste 14 – Remover favorito pelo painel**
+  - **Como testar:** consulte uma cidade que já está nos favoritos e clique no botão amarelo "★ Nos favoritos".
+  - **Resultado esperado:** a cidade sai da lista de favoritas e o botão volta a mostrar "☆ Adicionar aos favoritos".
+
+- [ ] **Teste 15 – Usar minha localização**
+  - **Como testar:** no site publicado, clique em "Usar minha localização" e permita o acesso quando o navegador pedir.
+  - **Resultado esperado:** o painel mostra "Minha localização", com as coordenadas logo abaixo, e o tempo do lugar onde você está.
+
+- [ ] **Teste 16 – Localização negada**
+  - **Como testar:** no cadeado ao lado do endereço do site, bloqueie a localização, recarregue a página e clique em "Usar minha localização".
+  - **Resultado esperado:** aparece a mensagem "Você não permitiu o acesso à localização. Pesquise a cidade pelo nome." Depois, volte a permissão para "Perguntar".
+
+- [ ] **Teste 17 – "Hoje" em outro fuso horário**
+  - **Como testar:** à noite (depois das 21h no Brasil), pesquise `Tóquio` e selecione a cidade do Japão.
+  - **Resultado esperado:** o primeiro cartão da previsão mostra "Hoje" com a data de Tóquio, que já é o dia seguinte ao do Brasil.

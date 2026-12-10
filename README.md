@@ -6,6 +6,12 @@ A aplicação permite pesquisar cidades, consultar as condições meteorológica
 
 🔗 **Acesse a aplicação:** https://katiadutra.github.io/consulta_meteorologica/
 
+![Consulta do Tempo no computador: pesquisa, tempo agora e previsão de 5 dias](docs/capturas/computador.png)
+
+| Tema de noite | Tema de chuva | Celular |
+|---|---|---|
+| ![Painel com o tema escuro da noite](docs/capturas/tema-noite.png) | ![Painel com o tema azul da chuva](docs/capturas/tema-chuva.png) | ![Aplicação no celular](docs/capturas/celular.png) |
+
 ## Funcionalidades
 
 - Pesquisa de cidades pelo nome, com lista de resultados para escolher a localidade correta (cidade, estado e país)
@@ -26,6 +32,7 @@ A aplicação permite pesquisar cidades, consultar as condições meteorológica
   - `fetch()` com Promises
   - Manipulação do DOM
   - `localStorage`
+  - Geolocalização do navegador (`navigator.geolocation`)
 
 ## API utilizada
 
@@ -43,6 +50,9 @@ consulta_meteorologica/
 ├── index.html
 ├── README.md
 ├── TESTES.md
+├── .editorconfig       # padrão de formatação (tabulação) dos arquivos
+├── docs/
+│   └── capturas/       # capturas de tela usadas neste README
 ├── css/
 │   └── style.css
 └── js/
@@ -54,6 +64,26 @@ consulta_meteorologica/
 ```
 
 O JavaScript é dividido por responsabilidade: `api.js` só conversa com a API, `clima.js` só transforma valores, `favoritos.js` cuida do que fica salvo no navegador, `localizacao.js` obtém a posição da pessoa e `script.js` monta a tela usando os outros. Os arquivos são carregados nessa ordem no `index.html`, sem módulos, para que a aplicação continue funcionando ao abrir o `index.html` direto no navegador.
+
+## Decisões técnicas
+
+**Sem módulos, de propósito.** Os arquivos JavaScript são carregados em ordem por `<script>` comuns, e não com `type="module"`, para que a aplicação funcione abrindo o `index.html` direto da pasta, sem servidor.
+
+**Respostas fora de ordem.** Se a pessoa clica numa cidade e logo depois em outra, a resposta da primeira pode chegar por último. Cada consulta recebe um número, e só a resposta da consulta mais recente é mostrada.
+
+**Nenhum `innerHTML`.** Todos os elementos são criados com `createElement` e `textContent`, então nenhum texto vindo da API ou do `localStorage` pode ser interpretado como código.
+
+**Dados de fora são conferidos.** As respostas da API e os favoritos lidos do `localStorage` são validados antes do uso; campos ausentes aparecem como "Não informado" e favoritos corrompidos são descartados sem travar a página.
+
+**"Hoje" no fuso da cidade.** A consulta usa `timezone: 'auto'`, e a data de hoje é tirada do horário atual que a própria API devolve para a cidade. Assim, em Tóquio o "Hoje" já pode ser o dia seguinte ao do Brasil.
+
+**Temas por variáveis CSS.** Cada tema de tempo (sol, nuvens, chuva, neve, tempestade, noite…) só redefine variáveis como `--tema-fundo` e `--tema-borda`; o painel usa sempre as mesmas variáveis.
+
+## Limitações conhecidas
+
+- A Open-Meteo não informa o nome do lugar a partir das coordenadas, por isso a localização atual aparece como "Minha localização", com latitude e longitude.
+- "Usar minha localização" só funciona no site publicado (https) ou com servidor local; abrindo o `index.html` direto da pasta, o navegador não libera a localização e a aplicação avisa.
+- Os favoritos ficam salvos só no navegador em que foram adicionados.
 
 ## Como executar
 
@@ -72,7 +102,7 @@ Também é possível usar a extensão **Live Server** do VS Code para recarregar
 
 ## Testes
 
-O roteiro dos 13 cenários de teste do enunciado, com o passo a passo e o resultado esperado de cada um, está em [TESTES.md](TESTES.md).
+O roteiro dos 13 cenários de teste do enunciado e dos cenários das melhorias da versão 1.1, com o passo a passo e o resultado esperado de cada um, está em [TESTES.md](TESTES.md).
 
 ## Etapas de desenvolvimento
 
@@ -84,6 +114,7 @@ O projeto foi desenvolvido em etapas, registradas no histórico de commits:
 - [x] Etapa 4 – Cidades favoritas com `localStorage`
 - [x] Etapa 5 – Revisão e cenários de teste
 - [x] Melhorias – responsividade, cores e ícones conforme o tempo e seleção de localidades no celular
+- [x] Versão 1.1 – JavaScript dividido por responsabilidade, "Usar minha localização", remover favorito pelo painel, "Hoje" no fuso da cidade e cores do CSS em variáveis
 
 ## Créditos
 
